@@ -147,6 +147,23 @@
       color: var(--accent);
     }
 
+    .card-foundation {
+      margin-top: 2rem;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      /* match the grid cards' padding plus their 1px border so content lines up */
+      padding: 0 calc(1.5rem + 1px);
+    }
+
+    .card-foundation:hover {
+      box-shadow: none;
+    }
+
+    .card-foundation:hover h3 {
+      color: var(--accent);
+    }
+
     .contact {
       margin-top: 2rem;
     }
