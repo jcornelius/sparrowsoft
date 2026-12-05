@@ -1,6 +1,18 @@
 title: SparrowSoft
+description: SparrowSoft builds and invests in software companies.
 url: https://sparrowsoft.co
 baseurl: ""
 markdown: kramdown
 plugins:
   - jekyll-seo-tag
+
+# Social card (og:image / twitter:image) for every page, via jekyll-seo-tag.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/social-card.png
+        width: 1200
+        height: 630
+        alt: SparrowSoft sparrow logo
