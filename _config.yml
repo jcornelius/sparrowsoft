@@ -21,6 +21,15 @@ defaults:
       type: "insights"
     values:
       layout: post
+  # Social card (og:image / twitter:image) for every page, via jekyll-seo-tag.
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/social-card.png
+        width: 1200
+        height: 630
+        alt: SparrowSoft sparrow logo
 
 exclude:
   - Gemfile

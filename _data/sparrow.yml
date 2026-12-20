@@ -32,7 +32,7 @@ products:
     desc: "Simple social, email, and text marketing for small businesses."
     status: Live
   - name: OneText
-    icon: ""
+    icon: /assets/onetext-light.png
     link: https://onetext.app
     desc: "Personal small-group messaging."
     status: Live
