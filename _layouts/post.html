@@ -1,0 +1,36 @@
+---
+layout: default
+body_class: page-post
+---
+{% assign posts = site.insights | where_exp: "p", "p.title" | sort: "date" | reverse %}
+<article class="post wrap wrap-text">
+  <header class="post-header">
+    <p class="post-meta"><a href="/insights/">Insights</a> &nbsp;·&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.last_modified_at %} &nbsp;·&nbsp; Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time>{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.excerpt_text %}<p class="lede">{{ page.excerpt_text }}</p>{% elsif page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% if page.tags %}<ul class="post-tags">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+  <div class="post-content">
+    {{ content }}
+  </div>
+  <footer class="post-author">
+    <img src="/assets/images/j-cornelius-headshot.jpg" alt="J Cornelius">
+    <div>
+      <p class="post-author-name">J Cornelius</p>
+      <p>Founder of SparrowSoft, where he leads a senior team of designers and engineers. Thirty years of building software, from one of the first website design apps on the planet to product work for Delta, IHG, UPS, and Coca-Cola. <a href="https://jcornelius.com">More about J &rarr;</a></p>
+    </div>
+  </footer>
+</article>
+
+<section class="wrap">
+  <h2 class="section-title">Keep Reading</h2>
+  <div class="card-grid">
+    {% assign shown = 0 %}
+    {% for p in posts %}{% if p.url != page.url and shown < 3 %}{% assign shown = shown | plus: 1 %}
+    <a class="card" href="{{ p.url }}"><time>{{ p.date | date: "%b %-d, %Y" }}</time><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span class="link">Read &rarr;</span></a>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+
+{% include cta.html %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

@@ -1,0 +1,151 @@
+# Services landing page: the general version.
+#
+# Industry versions (restaurants, retail, agencies, service businesses) live
+# next to this file as <id>.yml and render with _layouts/landing.html. Any
+# key an industry file leaves out falls back to the value here, so an industry
+# file only needs what changes: usually hero, pains, cost, examples, and faq.
+#
+# Copy rules: reader first, numerals, Title Case headings under 12 words,
+# short sentences, no em dashes. Nothing here is a client result unless it
+# names the client.
+
+id: general
+
+hero:
+  headline: "Stop Working Around Your Software. <span class=\"underline\">Make It Work for You.</span>"
+  lede: "<strong>For owners and operators doing $1M or more who rely on software to run their business every day.</strong> SparrowSoft connects the tools you already pay for, automates the work that eats your team's week, and builds what's missing.<strong class=\"lede-promise\">You see results in days, not&nbsp;quarters.</strong>"
+  note: "Free 20-minute call. No salesperson, no pitch, no obligation."
+
+pains:
+  heading: "Sound Familiar?"
+  items:
+    - "Your team types the same customer into 3 different systems."
+    - "Someone rebuilds the same report in a spreadsheet every Monday."
+    - "You pay for features nobody uses and still can't do the one thing you need."
+    - "Orders, invoices, or follow-ups fall through the cracks between tools."
+    - "You know AI could help. You don't know where to start, or who to trust with it."
+  close: "None of these show up on a bill. They show up as overtime, missed follow-ups, and a business that's harder to grow than it should be."
+
+cost:
+  heading: "What Your Workarounds Cost"
+  lede: "Plug in your own numbers. Most owners guess low."
+  people: 4
+  hours: 5
+  rate: 35
+  people_label: "People doing the workaround"
+  hours_label: "Hours each, per week"
+  rate_label: "Their hourly cost, in dollars"
+  result_after: "a year spent on work your software should be doing."
+
+alternatives:
+  heading: "You've Probably Tried the Usual Fixes"
+  items:
+    - title: "Another App on the Pile"
+      body: "It does 80% of the job. The other 20% still lives in a spreadsheet, and now you have one more login."
+    - title: "A Big Agency"
+      body: "Months of discovery, a thick deck, and a quote built on a spec nobody's allowed to question. By launch, the business has moved on."
+    - title: "A Freelancer"
+      body: "It works until they move on. Then nobody knows how it's built, and nobody wants to touch it."
+    - title: "Ripping It All Out"
+      body: "A new platform means retraining everyone and moving years of data. Sometimes it's the right call, but too often it's made on a sales pitch instead of a plan."
+  close: "Every one of these starts with the software. The fix starts with how your business actually runs."
+
+approach:
+  heading: "Fit the Software to Your Business, Not the Other Way Around"
+  lede: "Sometimes the tools you have just need to work together. Sometimes you need a better one, or one built for you. Either way, the software bends to your business."
+  moves:
+    - title: "Improve What You Have"
+      body: "Your CRM, billing, store, and reports share one version of the truth, and AI agents take over the quotes, follow-ups, and reminders. Someone on your team approves anything before it reaches a customer."
+    - title: "Switch to Something Better"
+      body: "When a tool is holding you back, you get a clear recommendation and a team that handles the move, data and all."
+    - title: "Build What's Missing"
+      body: "When nothing off the shelf fits, you get software shaped around how you work. You own the code from day one."
+
+examples:
+  heading: "What This Could Look Like for You"
+  lede: "Every business is different, so every project is too. A few of the problems we're built to solve:"
+  items:
+    - title: "A Quote in Minutes, Not Days"
+      body: "Pull pricing, inventory, and the customer's history into one screen. Send a branded quote before the competition calls back."
+    - title: "The Monday Report, Done Before Monday"
+      body: "Sales, margins, and open orders from every system, in one dashboard that updates itself. No more spreadsheet rebuilds."
+    - title: "Follow-Ups That Don't Depend on Memory"
+      body: "When a deal stalls or an invoice ages, the right person gets a nudge and the customer gets a well-timed note."
+    - title: "An Assistant That Knows Your Business"
+      body: "An AI assistant trained on your products, policies, and past answers, so your team stops asking the same 5 questions."
+
+proof:
+  heading: "A Senior Team, Led by J"
+  body: "SparrowSoft is a senior team of designers and engineers, led by J Cornelius. J has built software for 30 years. He helped create one of the first website design apps on the planet, used by 50 million people, led product work for Delta, IHG, UPS, and Coca-Cola, and wrote Loops, an Amazon bestseller on figuring out what to build. J is on every engagement, from the first call through launch, and the team behind him builds and runs software every day."
+  stats:
+    - value: "30"
+      label: "Years building software"
+    - value: "50M"
+      label: "People used the first app J helped build"
+
+how:
+  heading: "How We Work"
+  steps:
+    - title: "Intro Call"
+      meta: "Free, 20 minutes, with J"
+      body: "You talk with J, not a salesperson. Tell him how your business runs and where your software gets in the way."
+    - title: "What's the Best Next Move?"
+      body: "Improve the apps you have, switch to something better, or build something custom. We'll tell you straight which one fits."
+    - title: "We Help You Get There"
+      body: "A working prototype in days, the real thing in weeks, and support after launch."
+
+promise:
+  heading: "Our Promise to You"
+  items:
+    - title: "A Straight Answer"
+      body: "If a $30 subscription solves it, you'll hear that on the call. If we're not the right fit, we'll say so and point you to who is."
+    - title: "A Price Before We Start"
+      body: "Every project is quoted up front. If the scope changes, we talk about it first. No surprise invoices."
+    - title: "You Own Everything"
+      body: "Code, accounts, keys, and documentation are yours from day one. Any good developer can pick it up."
+    - title: "Proof Before the Big Spend"
+      body: "You see a working prototype before you commit to the full build. Something you can click beats a plan you can read."
+
+fit:
+  good_heading: "This Is for You If"
+  good:
+    - "Your business does $1M or more a year"
+    - "Your team lives in software every day: CRM, POS, billing, store, or reports"
+    - "You know the software should be easier, or do more than it does now"
+    - "You want a partner who'll tell you when not to spend"
+  bad_heading: "This Isn't for You If"
+  bad:
+    - "You're looking for the lowest hourly rate"
+    - "You want someone to build exactly what you ask, no questions"
+    - "You're still testing a business idea and need it built on a shoestring"
+
+faq:
+  heading: "Questions Owners Ask Before the Call"
+  items:
+    - q: "What does it cost?"
+      a: "The call is free. Advisory starts at $500 a month. Scoped projects start at $2,499, and every one is quoted up front, so you know the price before anything starts. On the call, you'll get a straight read on what it's worth spending, including when the answer is nothing."
+    - q: "Do we have to replace the software we already use?"
+      a: "Not unless it's holding you back. Most of the value is in connecting and extending what you already pay for. If something truly needs replacing, you'll know why before you spend a dollar, and we'll handle the move."
+    - q: "How long does it take?"
+      a: "You'll see a working prototype in days. Most automations go live in 2 to 4 weeks, and a first full version takes weeks, not quarters. AI speeds up the building and experienced people check all of it, so you're paying for judgment, not keystrokes."
+    - q: "My team is already stretched. Will this add work?"
+      a: "It's built around how your team already works, so there's less to learn. Setup, training, and support are part of the job. The goal is fewer steps, not more."
+    - q: "Is AI safe to use with our customer data?"
+      a: "It can be, with the right guardrails. Your data stays in accounts you own, AI only works inside tools you've approved, and someone on your team approves its work before anything reaches a customer. Only the people working on your project get access. If you handle payments or health records, tell us on the call and we'll plan around those rules from the start."
+    - q: "Do I need a technical person on staff?"
+      a: "No. You bring the business knowledge. Turning it into something buildable is our job."
+    - q: "Do we need to be local?"
+      a: "No. Most of the work happens over video calls and screen shares, so we can work with you wherever you are."
+    - q: "What happens after launch?"
+      a: "You own the code and the documentation, so you're never locked in. Ongoing support and improvements are there when you want them, and you'll know the cost before you commit."
+    - q: "How is this different from an agency?"
+      a: "You work with a small, senior team led by J Cornelius. J stays on every engagement, and the people who plan your project are the people who build it. No account managers, no junior handoffs, and no incentive to make the project bigger than it needs to be."
+
+book:
+  heading: "Talk to an Expert About Your Business"
+  lede: "Tell us a little about your business and what's slowing it down. We'll reply within 1 business day to set up your free, 20-minute call with J."
+  next_heading: "What Happens Next"
+  next:
+    - "You send this form. It takes about 2 minutes."
+    - "We reply within 1 business day to pick a time."
+    - "On the call, J gives you a straight read: improve what you have, switch, build, or wait."

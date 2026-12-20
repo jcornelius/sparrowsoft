@@ -1,0 +1,12 @@
+{% comment %}
+  The three How We Work steps. Content: include.how (a landing data "how" block).
+  Used by the Services landing layout and the home page.
+{% endcomment %}
+<ol class="how-steps">
+  {% for st in include.how.steps %}<li>
+    <span class="how-mark" aria-hidden="true">{% if forloop.last %}<img src="/assets/sparrow.png" alt="" width="34" height="34">{% else %}{{ forloop.index }}{% endif %}</span>
+    <h3>{{ st.title }}</h3>
+    {% if st.meta %}<p class="how-meta">{{ st.meta }}</p>{% endif %}
+    <p>{{ st.body }}</p>
+  </li>{% endfor %}
+</ol>
