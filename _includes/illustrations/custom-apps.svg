@@ -1,0 +1,20 @@
+<svg class="service-art" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The apps you already use, connected into one app built for your business">
+  <g fill="none" stroke="#9B7CC9" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7">
+    <path d="M58 30 C120 30, 140 70, 196 76"/>
+    <path d="M58 85 H196"/>
+    <path d="M58 140 C120 140, 140 100, 196 94"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#9B7CC9" stroke-width="2">
+    <rect x="16" y="9" width="42" height="42" rx="10"/>
+    <rect x="16" y="64" width="42" height="42" rx="10"/>
+    <rect x="16" y="119" width="42" height="42" rx="10"/>
+  </g>
+  <g fill="none" stroke="#4A2070" stroke-width="2" stroke-linecap="round">
+    <path d="M26 24 H48 M26 31 H44 M26 38 H40"/>
+    <circle cx="37" cy="85" r="9"/><path d="M37 79 V85 L41 88"/>
+    <path d="M26 152 V140 M33 152 V134 M40 152 V144 M47 152 V129"/>
+  </g>
+  <rect x="198" y="30" width="108" height="110" rx="22" fill="#F8F1DC" stroke="#FFCE00" stroke-width="4"/>
+  <rect x="198" y="30" width="108" height="110" rx="22" fill="none" stroke="#4A2070" stroke-width="1.5"/>
+  <image href="/assets/sparrow.png" x="220" y="51" width="64" height="64"/>
+</svg>

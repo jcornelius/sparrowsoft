@@ -1,0 +1,194 @@
+---
+layout: default
+---
+{% comment %}
+  Services landing page. Content comes from _data/landing/<page.landing>.yml.
+  Any section an industry file leaves out falls back to general.yml, so an
+  industry page only overrides what changes. Section order follows the sales
+  letter: problem, cost, failed fixes, the approach, proof, risk reversal, ask.
+{% endcomment %}
+{% assign G = site.data.landing.general %}
+{% assign L = site.data.landing[page.landing] | default: G %}
+{% assign d = site.data.sparrow %}
+{% assign hero = L.hero | default: G.hero %}
+{% assign pains = L.pains | default: G.pains %}
+{% assign cost = L.cost | default: G.cost %}
+{% assign alts = L.alternatives | default: G.alternatives %}
+{% assign approach = L.approach | default: G.approach %}
+{% assign examples = L.examples | default: G.examples %}
+{% assign how = L.how | default: G.how %}
+{% assign proof = L.proof | default: G.proof %}
+{% assign testimonials = L.testimonials | default: d.testimonials %}
+{% assign promise = L.promise | default: G.promise %}
+{% assign fit = L.fit | default: G.fit %}
+{% assign faq = L.faq | default: G.faq %}
+{% assign book = L.book | default: G.book %}
+{% assign source = L.id | default: page.landing %}
+
+<div class="hero-wrap">
+<div class="hero-bg">{% include hero-backdrop.html %}</div>
+<header class="hero wrap">
+  <h1>{{ hero.headline }}</h1>
+  <p class="lede">{{ hero.lede }}</p>
+  <div class="hero-actions">
+    <a class="btn" href="#book">Talk to an Expert</a>
+    <a class="link" href="#how">See how we work &rarr;</a>
+  </div>
+  <p class="hero-note">{{ hero.note }}</p>
+</header>
+</div>
+
+<section class="logos" aria-label="Companies we&rsquo;ve helped">
+  <p class="logos-label">Companies We&rsquo;ve Helped</p>
+  <ul>{% for l in d.logos %}<li class="logo-{{ l.file | split: "." | first }}"><img src="/assets/images/logos/{{ l.file }}" alt="{{ l.name }}" loading="lazy"></li>{% endfor %}</ul>
+</section>
+
+<section class="wrap lp-problem">
+  <div class="lp-pains">
+    <h2 class="lp-title">{{ pains.heading }}</h2>
+    <ul class="pain-list">{% for p in pains.items %}<li>{{ p }}</li>{% endfor %}</ul>
+    <p class="lp-close">{{ pains.close }}</p>
+  </div>
+  <div class="card card-static calc" id="calc" data-people="{{ cost.people }}" data-hours="{{ cost.hours }}" data-rate="{{ cost.rate }}">
+    {% assign yearly_hours = cost.people | times: cost.hours | times: 52 %}
+    {% assign yearly_cost = yearly_hours | times: cost.rate %}
+    <h3>{{ cost.heading }}</h3>
+    <p class="calc-lede">{{ cost.lede }}</p>
+    <div class="calc-inputs">
+      <label><span>{{ cost.people_label }}</span><input type="number" name="people" min="0" max="500" step="1" value="{{ cost.people }}" inputmode="numeric"></label>
+      <label><span>{{ cost.hours_label }}</span><input type="number" name="hours" min="0" max="60" step="0.5" value="{{ cost.hours }}" inputmode="decimal"></label>
+      <label><span>{{ cost.rate_label }}</span><input type="number" name="rate" min="0" max="1000" step="1" value="{{ cost.rate }}" inputmode="numeric"></label>
+    </div>
+    <p class="calc-result" aria-live="polite"><strong class="calc-dollars">${{ yearly_cost | round }}</strong> <span class="calc-hours">({{ yearly_hours | round }} hours)</span> {{ cost.result_after }}</p>
+  </div>
+</section>
+
+<section class="wrap lp-alts">
+  <h2 class="lp-title">{{ alts.heading }}</h2>
+  <div class="card-grid card-grid-2">
+    {% for a in alts.items %}<div class="card card-static alt"><h3>{{ a.title }}</h3><p>{{ a.body }}</p></div>{% endfor %}
+  </div>
+  <p class="lp-close">{{ alts.close }}</p>
+</section>
+
+<section class="wrap lp-approach">
+  <h2 class="lp-title">{{ approach.heading }}</h2>
+  <p class="section-lede">{{ approach.lede }}</p>
+  <ol class="moves">
+    {% for m in approach.moves %}<li class="move move-{{ m.title | slugify }}"><h3>{{ m.title }}</h3><p>{{ m.body }}</p></li>{% endfor %}
+  </ol>
+</section>
+
+<section class="band-sand lp-examples">
+  <div class="wrap">
+    <h2 class="lp-title">{{ examples.heading }}</h2>
+    <p class="section-lede">{{ examples.lede }}</p>
+    <div class="card-grid card-grid-2">
+      {% for e in examples.items %}<div class="card card-static"><h3>{{ e.title }}</h3><p>{{ e.body }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap lp-how" id="how">
+  <h2 class="lp-title">{{ how.heading }}</h2>
+  {% include how-steps.html how=how %}
+  <p class="more how-cta"><a class="btn" href="#book">Talk to an Expert</a></p>
+</section>
+
+<section class="wrap lp-ways">
+  <h2 class="lp-title">Two Ways to Work With Us</h2>
+  <p class="section-lede">Need advice before you spend, or a team to do the work? Not sure which? That&rsquo;s what the call is for.</p>
+</section>
+{% for s in d.services %}
+<section class="wrap service-block" id="{{ s.id }}">
+  <div class="service-head">
+    <h2>{{ s.name }}</h2>
+    <p class="service-terms">{{ s.terms }}</p>
+    {% capture art %}illustrations/{{ s.id }}.svg{% endcapture %}{% include {{ art }} %}
+  </div>
+  <div>
+    <p class="section-lede">{{ s.summary }}</p>
+    <ul class="checks">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endfor %}
+
+<section class="wrap lp-proof">
+  <div class="founder">
+    <img src="/assets/images/j-cornelius-headshot.jpg" alt="J Cornelius" loading="lazy">
+    <div>
+      <h2 class="lp-title">{{ proof.heading }}</h2>
+      <p>{{ proof.body }}</p>
+      <dl class="stats">{% for s in proof.stats %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl>
+    </div>
+  </div>
+  <div class="card-grid lp-quotes">
+    {% for t in testimonials %}<figure class="card card-static quote"><blockquote>&ldquo;{{ t.quote }}&rdquo;</blockquote><figcaption><strong>{{ t.name }}</strong>{{ t.title }}</figcaption></figure>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap lp-promise">
+  <h2 class="lp-title">{{ promise.heading }}</h2>
+  <div class="promise-grid">
+    {% for p in promise.items %}<div class="promise"><h3>{{ p.title }}</h3><p>{{ p.body }}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap two-col lp-fit">
+  <div class="fit fit-yes">
+    <h2 class="lp-title">{{ fit.good_heading }}</h2>
+    <ul class="checks">{% for i in fit.good %}<li>{{ i }}</li>{% endfor %}</ul>
+  </div>
+  <div class="fit fit-no">
+    <h2 class="lp-title">{{ fit.bad_heading }}</h2>
+    <ul class="nos">{% for i in fit.bad %}<li>{{ i }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="wrap wrap-text lp-faq">
+  <h2 class="lp-title">{{ faq.heading }}</h2>
+  <div class="faq-list">
+    {% for f in faq.items %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  </div>
+</section>
+
+<section class="lp-book" id="book">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="lp-title">{{ book.heading }}</h2>
+      <p class="section-lede">{{ book.lede }}</p>
+      <div class="book-host">
+        <img src="/assets/images/j-cornelius-headshot.jpg" alt="" width="64" height="64" loading="lazy">
+        <p><strong>You&rsquo;ll talk with J Cornelius,</strong> founder of SparrowSoft. Not a salesperson, and no script.</p>
+      </div>
+      <h3 class="book-next-title">{{ book.next_heading }}</h3>
+      <ol class="book-next">{% for n in book.next %}<li>{{ n }}</li>{% endfor %}</ol>
+    </div>
+    <div class="card card-static contact-card">
+      {% include call-form.html source=source %}
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Workaround cost calculator.
+  var c = document.getElementById('calc');
+  if (c) {
+    var inputs = c.querySelectorAll('input');
+    var dollars = c.querySelector('.calc-dollars');
+    var hours = c.querySelector('.calc-hours');
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var update = function () {
+      var v = {};
+      inputs.forEach(function (i) { v[i.name] = Math.max(0, parseFloat(i.value) || 0); });
+      var h = v.people * v.hours * 52;
+      dollars.textContent = '$' + fmt(h * v.rate);
+      hours.textContent = '(' + fmt(h) + ' hours)';
+    };
+    inputs.forEach(function (i) { i.addEventListener('input', update); });
+    update();
+  }
+
+})();
+</script>

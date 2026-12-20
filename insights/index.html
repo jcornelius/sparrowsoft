@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Insights"
+description: "Practical notes for business owners on what software to build, what to buy, and where AI actually helps."
+body_class: page-insights
+permalink: /insights/
+---
+{% assign d = site.data.sparrow %}
+{% assign posts = site.insights | where_exp: "p", "p.title" | sort: "date" | reverse %}
+<header class="hero wrap">
+  <h1>Notes on Building Software That Earns Its Keep</h1>
+  <p class="lede">What to build first, what to buy instead, when a prototype has told you enough, and where AI actually helps a business like yours.</p>
+</header>
+
+<section class="wrap">
+  <h2 class="section-title">Start Here</h2>
+  <div class="card-grid">
+    {% for slug in d.featured_insights %}{% for p in posts %}{% if p.url contains slug %}
+    <a class="card" href="{{ p.url }}"><time>{{ p.date | date: "%b %-d, %Y" }}</time><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span class="link">Read &rarr;</span></a>
+    {% endif %}{% endfor %}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">Everything, Newest First</h2>
+  <ol class="post-rows">
+    {% for p in posts %}<li><a href="{{ p.url }}"><time>{{ p.date | date: "%Y" }}</time><span class="post-row-title">{{ p.title }}</span><span class="post-row-desc">{{ p.description }}</span></a></li>{% endfor %}
+  </ol>
+</section>
+
+{% include cta.html heading="Reading Is Free. So Is the Conversation." %}

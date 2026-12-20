@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sparrowsoft-contact-form",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // forms.sparrowsoft.co is a Worker custom domain: Cloudflare creates its DNS
+  // record on deploy. The main site stays on GitHub Pages, untouched.
+  "routes": [{ "pattern": "forms.sparrowsoft.co", "custom_domain": true }],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "TO": "humans@sparrowsoft.co",
+    "FROM": "forms@sparrowsoft.co",
+    "ALLOWED_ORIGINS": "https://sparrowsoft.co,https://www.sparrowsoft.co",
+    "THANKS_URL": "https://sparrowsoft.co/contact/thanks/",
+    "ERROR_URL": "https://sparrowsoft.co/contact/?error=1#form"
+  }
+}

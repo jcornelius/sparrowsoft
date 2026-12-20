@@ -1,6 +1,32 @@
 title: SparrowSoft
+description: "Software consulting and custom apps for owners and operators doing $1M or more. Led by J Cornelius."
 url: https://sparrowsoft.co
 baseurl: ""
+email: humans@sparrowsoft.co
+calendar: https://calendar.app.google/5A42hh33WE5Vcq338
+contact_endpoint: https://forms.sparrowsoft.co/contact
 markdown: kramdown
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  insights:
+    output: true
+    permalink: /insights/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "insights"
+    values:
+      layout: post
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - conductor
+  - README.md
+  - cloudflare
+  - DEPLOY-PLAN.md

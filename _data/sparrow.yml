@@ -1,0 +1,111 @@
+# Content for the SparrowSoft home, Services, and Contact pages.
+
+services:
+  - id: advisory
+    name: Consulting & Advisory
+    terms: "From $500 a month"
+    summary: "A second set of eyes before you spend real money. Decide what to build, what to buy, and what to leave alone."
+    items:
+      - "Build, buy, or leave it alone: a straight read on the software you're considering"
+      - "Where AI fits in your business, and where it doesn't"
+      - "Team training to help your business run smoother"
+  - id: custom-apps
+    name: Custom App Design, Development & Implementation
+    terms: "Scoped projects from $2,499"
+    summary: "Hands-on work, shaped around how your business actually runs. We connect and automate the tools you have, move you to better ones, or build what's missing, then get your team using it. You own everything."
+    items:
+      - "Working prototypes you can use in a few days"
+      - "AI automations that take over repetitive jobs"
+      - "Setup, training, and support so your team actually uses it"
+
+# How an engagement runs. Shown on Home and Services.
+# Our own products. Proof we build and run what we sell.
+products:
+  - name: Donna
+    icon: /assets/donna-light.png
+    link: https://donnasays.com
+    desc: "Back-office software for independent restaurants."
+    status: "Acquired Dec 2026"
+  - name: MessageKit
+    icon: /assets/messagekit-dark.png
+    link: https://messagekit.co
+    desc: "Simple social, email, and text marketing for small businesses."
+    status: Live
+  - name: OneText
+    icon: ""
+    link: https://onetext.app
+    desc: "Personal small-group messaging."
+    status: Live
+  - name: Winote
+    icon: /assets/winote-light.png
+    link: https://winote.app
+    desc: "Tasting notes for wine professionals."
+    status: Live
+  - name: SparrowKit
+    icon: /assets/sparrowkit-light.png
+    link: https://sparrowkit.co
+    desc: "The auth, mail, and payments foundation every app we build starts from."
+    status: Live
+
+logos:
+  - { name: Delta Air Lines, file: delta.png }
+  - { name: IHG, file: ihg.png }
+  - { name: Coca-Cola, file: coca-cola.png }
+  - { name: UPS, file: ups.svg }
+  - { name: Circle K, file: circle-k.png }
+  - { name: Fiserv, file: fiserv.svg }
+  - { name: The Home Depot, file: home-depot.png }
+  - { name: American Express, file: american-express.svg }
+  - { name: IBM, file: ibm.svg }
+  - { name: Mailchimp, file: mailchimp.svg }
+
+testimonials:
+  - quote: "J has helped us deliver amazing value to our customers time and time again. His ability to take nebulous concepts and drill down until they become quality products is second to none."
+    name: Adam Ferrando
+    title: Delta Air Lines
+  - quote: "For J, nothing is impossible. He knows how to get things done, even on ridiculously short notice. A great eye for small details but never forgets the high-level strategy."
+    name: Nick Finck
+    title: Product Design Manager, Facebook
+  - quote: "J shows you how to ask the right questions, dig into the core of the challenge, and drive towards results-based solutions."
+    name: Robin Bienfait
+    title: CEO of Emnovate, former CIO at Samsung and BlackBerry
+
+get:
+  - title: "Strategy and the Build, in One Place"
+    body: "The people who help you decide what to build are the people who build it. Nothing gets lost in a handoff, and nobody builds the wrong thing to the letter."
+  - title: "People Who Ship"
+    body: "Not a deck and a goodbye. We run our own products every day, and we bring the same toolkit to yours."
+  - title: "A Straight Answer"
+    body: "Including \"buy the $30 subscription\" and \"don't build this yet.\" You hear what's true, not what's billable."
+  - title: "You Own It"
+    body: "Code, accounts, keys, and documentation are yours from day one. Any competent developer can pick it up."
+
+who:
+  - "Owners with a spreadsheet doing an app's job"
+  - "Founders with an idea and no technical cofounder"
+  - "Operators with a process eating someone's week"
+  - "Teams with an AI pilot that never made it out of the demo"
+
+rules:
+  - "We don't pitch. We talk first, and you get an honest read whether or not we work together."
+  - "You know the price before we start. If the scope changes, we talk about it. No surprise invoices."
+  - "Something people can use beats something people can read. We'd rather show you a prototype than a plan."
+  - "The smallest version that proves the idea is the right first version. We add the rest once people use it."
+  - "We say no. To procurement marathons, to specs nobody is allowed to question, and to ideas that aren't worth building yet."
+
+faq:
+  - q: "How fast is fast?"
+    a: "A prototype takes days. An automation takes 2 to 4 weeks. A first production version takes weeks, not quarters. AI agents do most of the typing, and we build the smallest version that proves the idea first."
+  - q: "Do I need a spec or a technical cofounder?"
+    a: "No. Bring a sketch, a voice memo, or a hunch. Turning it into something buildable is part of the job."
+  - q: "What does it cost?"
+    a: "The first call is free. Advisory starts at $500 a month. Scoped projects start at $2,499, and you know the price before we start."
+  - q: "Who owns what you build?"
+    a: "You do: code, accounts, keys, and documentation."
+  - q: "How is this different from an agency?"
+    a: "You work with a small, senior team led by J Cornelius, who stays on every engagement. Nothing gets lost in a handoff, and we'll tell you when the right answer is smaller than you think."
+
+featured_insights:
+  - buy-what-fits-build-what-doesnt
+  - ai-wont-save-you-from-building-the-wrong-thing
+  - the-importance-of-process

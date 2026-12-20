@@ -1,81 +1,86 @@
 ---
 layout: default
-title: SparrowSoft
+title: "SparrowSoft: AI Will Transform Your Business"
+description: "SparrowSoft helps owners and operators doing $1M or more get more from the software they run on. Improve what you have, switch to something better, or build what's missing. Free 20-minute call with J Cornelius."
+body_class: page-home
 ---
-
-<header class="hero">
-  <img src="/assets/sparrow.png" alt="SparrowSoft" class="brand-logo">
-  <h1>SparrowSoft</h1>
-  <p class="tagline">Software that solves everyday problems for everyday businesses.</p>
+{% assign d = site.data.sparrow %}
+{% assign how = site.data.landing.general.how %}
+{% assign posts = site.insights | where_exp: "p", "p.title" | sort: "date" | reverse %}
+<div class="hero-wrap">
+<div class="hero-bg">{% include hero-backdrop.html %}</div>
+<header class="hero wrap">
+  <h1>AI Will <span class="underline">Transform Your Business</span>.</h1>
+  <p class="tagline">It&rsquo;s just a matter of when.</p>
+  <p class="lede"><strong>Software should work the way your business does, not the other way around.</strong> SparrowSoft helps owners and operators like you get the most from the apps you&rsquo;re already using, and builds custom apps for you when nothing else fits.</p>
+  <div class="hero-actions">
+    <a class="btn" href="/contact/#form">Talk to an Expert</a>
+    <a class="link" href="/services/#how">See how we work &rarr;</a>
+  </div>
+  <p class="hero-note">Free 20-minute call. No salesperson, no pitch, no obligation.</p>
 </header>
+</div>
 
-<section class="portfolio">
-  <h2>Portfolio</h2>
+<section class="logos" aria-label="Companies we&rsquo;ve helped">
+  <p class="logos-label">Companies We&rsquo;ve Helped</p>
+  <ul>{% for l in d.logos %}<li class="logo-{{ l.file | split: "." | first }}"><img src="/assets/images/logos/{{ l.file }}" alt="{{ l.name }}" loading="lazy"></li>{% endfor %}</ul>
+</section>
 
-  <div class="grid">
-    <a href="https://www.donnasays.com" class="card" target="_blank" rel="noopener">
-      <div class="card-title">
-        <img src="/assets/donna-light.png" alt="Donna brand icon" class="card-icon">
-        <h3>Donna</h3>
-      </div>
-      <p>Restaurant management platform that consolidates POS, accounting, inventory, and social data into a single dashboard.</p>
-      <span class="link">donnasays.com &rarr;</span>
-    </a>
-
-    <a href="https://messagekit.co" class="card" target="_blank" rel="noopener">
-      <div class="card-title">
-        <img src="/assets/messagekit-dark.png" alt="MessageKit brand icon" class="card-icon">
-        <h3>MessageKit</h3>
-      </div>
-      <p>Social, Email, and SMS messaging based on a unified content library to simplify the process of creating and sending compelling content.</p>
-      <span class="link">messagekit.co &rarr;</span>
-    </a>
-
-    <a href="https://pizzacart.app" class="card" target="_blank" rel="noopener">
-      <div class="card-title">
-        <img src="/assets/pizzacart-light.png" alt="PizzaCart brand icon" class="card-icon">
-        <h3>PizzaCart</h3>
-      </div>
-      <p>Online ordering for pizza shops with branded storefronts, Square integration, and real-time order tracking.</p>
-      <span class="link">pizzacart.app &rarr;</span>
-    </a>
-
-    <a href="https://winote.app" class="card" target="_blank" rel="noopener">
-      <div class="card-title">
-        <img src="/assets/winote-light.png" alt="Winote brand icon" class="card-icon">
-        <h3>Winote</h3>
-      </div>
-      <p>Wine tasting notes app for sommeliers and enthusiasts with WSET-structured assessments and event hosting.</p>
-      <span class="link">winote.app &rarr;</span>
-    </a>
-
-    <a href="https://filemapper.co" class="card" target="_blank" rel="noopener">
-      <div class="card-title">
-        <img src="/assets/filemapper-light.png" alt="FileMapper brand icon" class="card-icon">
-        <h3>FileMapper</h3>
-      </div>
-      <p>Collect and organize chronological content into a tagable, searchable, and browseable timeline for presentations and more.</p>
-      <span class="link">filemapper.co &rarr;</span>
-    </a>
-
-    <a href="https://sparrowkit.co" class="card" target="_blank" rel="noopener">
-      <div class="card-title">
-        <img src="/assets/sparrowkit-light.png" alt="SparrowKit brand icon" class="card-icon">
-        <h3>SparrowKit</h3>
-      </div>
-      <p>Three things every Rails app needs, already written. Save yourself hours of configurations with just a few clicks.</p>
-      <span class="link">sparrowkit.co &rarr;</span>
-    </a>
+<section class="why-now" id="why-now">
+  <div class="wrap">
+  <h2>AI Is Changing How Every Business Runs</h2>
+  <p>From plumbers and electricians to real estate agents and wealth managers, AI is changing the way everyone does business. The question isn&rsquo;t <strong>IF</strong> AI will change your business. It&rsquo;s how and when, and whether you stay in control. Smart business owners like you are already using AI to take the busywork out of the day-to-day, so you can focus on what matters most.</p>
   </div>
 </section>
 
-<section class="contact">
+<section class="wrap" id="how">
+  <h2 class="section-title">{{ how.heading }}</h2>
+  {% include how-steps.html how=how %}
+</section>
+
+<section class="wrap" id="services">
+  <h2 class="section-title">Two Ways to Work With Us</h2>
+  <div class="card-grid card-grid-2">
+    {% for s in d.services %}
+    <a class="card service" href="/services/#{{ s.id }}">
+      <h3>{{ s.name }}</h3>
+      <p class="service-terms">{{ s.terms }}</p>
+      <p>{{ s.summary }}</p>
+      <span class="link">Learn more &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap" id="products">
+  <h2 class="section-title">We Run Our Own Products, Too</h2>
+  <p class="section-lede">Every one started as a loose idea, became a prototype, and shipped as software other businesses use. Yours starts from the same toolkit.</p>
+  <div class="card-grid">
+    {% for p in d.products %}
+    <a class="card product" href="{{ p.link }}" target="_blank" rel="noopener">
+      <div class="card-title">{% if p.icon != "" %}<img src="{{ p.icon }}" alt="" class="card-icon">{% else %}<span class="card-icon card-icon-letter" aria-hidden="true">{{ p.name | slice: 0 }}</span>{% endif %}<h3>{{ p.name }}</h3><span class="status{% if p.status contains 'Acquired' %} status-acquired{% endif %}">{{ p.status }}</span></div>
+      <p>{{ p.desc }}</p>
+      <span class="link">{{ p.link | remove: "https://" }} &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap founder">
+  <img src="/assets/images/j-cornelius-headshot.jpg" alt="J Cornelius">
   <div>
-    <h3>Have an Idea?</h3>
-    <p>We build custom web apps for people like you. Bring your ideas and we&rsquo;ll help mold them into reality. <a href="mailto:humans@sparrowsoft.co" target="_blank" rel="noopener">Get in touch &rarr;</a></p>
+    <h2 class="section-title">A Senior Team, Led by J</h2>
+    <p>SparrowSoft is a senior team of designers and engineers, led by J Cornelius. J has built software for 30 years. He helped create one of the first website design apps on the planet, led product work for Delta, IHG, UPS, and Coca-Cola, and wrote <a href="https://jcornelius.com/book/">Loops</a>, an Amazon bestseller on figuring out what to build. J is on every engagement, from the first call through launch, and the people who help you decide what to do are the people who do it.</p>
+    <a class="link" href="https://jcornelius.com">More about J &rarr;</a>
   </div>
 </section>
 
-<footer>
-  <p>&copy; {{ site.time | date: '%Y' }} SparrowSoft.</p>
-</footer>
+<section class="wrap">
+  <h2 class="section-title">Recent Insights</h2>
+  <ol class="post-rows">
+    {% for p in posts limit: 5 %}<li><a href="{{ p.url }}"><time>{{ p.date | date: "%Y" }}</time><span class="post-row-title">{{ p.title }}</span><span class="post-row-desc">{{ p.description }}</span></a></li>{% endfor %}
+  </ol>
+  <p class="more"><a class="link" href="/insights/">All insights &rarr;</a></p>
+</section>
+
+{% include cta.html %}
