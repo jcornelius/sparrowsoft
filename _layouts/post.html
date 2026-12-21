@@ -6,9 +6,9 @@ body_class: page-post
 <article class="post wrap wrap-text">
   <header class="post-header">
     <p class="post-meta"><a href="/insights/">Insights</a> &nbsp;·&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.last_modified_at %} &nbsp;·&nbsp; Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time>{% endif %}</p>
-    <h1>{{ page.title }}</h1>
-    {% if page.excerpt_text %}<p class="lede">{{ page.excerpt_text }}</p>{% elsif page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
-    {% if page.tags %}<ul class="post-tags">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.excerpt_text %}<p class="lede">{{ page.excerpt_text | escape }}</p>{% elsif page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
+    {% if page.tags %}<ul class="post-tags">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
   </header>
   <div class="post-content">
     {{ content }}
@@ -22,7 +22,7 @@ body_class: page-post
     </div>
     {%- else %}
     <div>
-      <p class="post-author-name">{{ page.author_name }}</p>
+      <p class="post-author-name">{{ page.author_name | escape }}</p>
     </div>
     {%- endif %}
   </footer>
@@ -33,7 +33,7 @@ body_class: page-post
   <div class="card-grid">
     {% assign shown = 0 %}
     {% for p in posts %}{% if p.url != page.url and shown < 3 %}{% assign shown = shown | plus: 1 %}
-    <a class="card" href="{{ p.url }}"><time>{{ p.date | date: "%b %-d, %Y" }}</time><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span class="link">Read &rarr;</span></a>
+    <a class="card" href="{{ p.url }}"><time>{{ p.date | date: "%b %-d, %Y" }}</time><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p><span class="link">Read &rarr;</span></a>
     {% endif %}{% endfor %}
   </div>
 </section>
