@@ -16,7 +16,7 @@ permalink: /insights/
   <h2 class="section-title">Start Here</h2>
   <div class="card-grid">
     {% for slug in d.featured_insights %}{% for p in posts %}{% if p.url contains slug %}
-    <a class="card" href="{{ p.url }}"><time>{{ p.date | date: "%b %-d, %Y" }}</time><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span class="link">Read &rarr;</span></a>
+    <a class="card" href="{{ p.url }}"><time>{{ p.date | date: "%b %-d, %Y" }}</time><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p><span class="link">Read &rarr;</span></a>
     {% endif %}{% endfor %}{% endfor %}
   </div>
 </section>
@@ -24,7 +24,7 @@ permalink: /insights/
 <section class="wrap">
   <h2 class="section-title">Everything, Newest First</h2>
   <ol class="post-rows">
-    {% for p in posts %}<li><a href="{{ p.url }}"><time>{{ p.date | date: "%Y" }}</time><span class="post-row-title">{{ p.title }}</span><span class="post-row-desc">{{ p.description }}</span></a></li>{% endfor %}
+    {% for p in posts %}<li><a href="{{ p.url }}"><time>{{ p.date | date: "%Y" }}</time><span class="post-row-title">{{ p.title | escape }}</span><span class="post-row-desc">{{ p.description | escape }}</span></a></li>{% endfor %}
   </ol>
 </section>
 
