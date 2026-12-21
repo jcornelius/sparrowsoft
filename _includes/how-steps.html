@@ -6,7 +6,7 @@
   {% for st in include.how.steps %}<li>
     <span class="how-mark" aria-hidden="true">{% if forloop.last %}<img src="/assets/sparrow.png" alt="" width="34" height="34">{% else %}{{ forloop.index }}{% endif %}</span>
     <h3>{{ st.title }}</h3>
+    <p class="how-body">{{ st.body }}</p>
     {% if st.meta %}<p class="how-meta">{{ st.meta }}</p>{% endif %}
-    <p>{{ st.body }}</p>
   </li>{% endfor %}
 </ol>

@@ -38,11 +38,13 @@ products:
     status: Live
   - name: Winote
     icon: /assets/winote-light.png
+    icon_dark: /assets/winote-dark-mode.svg
     link: https://winote.app
     desc: "Tasting notes for wine professionals."
     status: Live
   - name: SparrowKit
     icon: /assets/sparrowkit-light.png
+    icon_dark: /assets/sparrowkit-dark-mode.png
     link: https://sparrowkit.co
     desc: "The auth, mail, and payments foundation every app we build starts from."
     status: Live

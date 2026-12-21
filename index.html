@@ -58,7 +58,7 @@ body_class: page-home
   <div class="card-grid">
     {% for p in d.products %}
     <a class="card product" href="{{ p.link }}" target="_blank" rel="noopener">
-      <div class="card-title">{% if p.icon != "" %}<img src="{{ p.icon }}" alt="" class="card-icon">{% else %}<span class="card-icon card-icon-letter" aria-hidden="true">{{ p.name | slice: 0 }}</span>{% endif %}<h3>{{ p.name }}</h3><span class="status{% if p.status contains 'Acquired' %} status-acquired{% endif %}">{{ p.status }}</span></div>
+      <div class="card-title">{% if p.icon != "" %}{% if p.icon_dark %}<img src="{{ p.icon }}" alt="" class="card-icon icon-on-light"><img src="{{ p.icon_dark }}" alt="" class="card-icon icon-on-dark">{% else %}<img src="{{ p.icon }}" alt="" class="card-icon">{% endif %}{% else %}<span class="card-icon card-icon-letter" aria-hidden="true">{{ p.name | slice: 0 }}</span>{% endif %}<h3>{{ p.name }}</h3><span class="status{% if p.status contains 'Acquired' %} status-acquired{% endif %}">{{ p.status }}</span></div>
       <p>{{ p.desc }}</p>
       <span class="link">{{ p.link | remove: "https://" }} &rarr;</span>
     </a>
