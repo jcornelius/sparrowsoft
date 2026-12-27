@@ -7,10 +7,13 @@ permalink: /insights/
 ---
 {% assign d = site.data.sparrow %}
 {% assign posts = site.insights | where_exp: "p", "p.title" | sort: "date" | reverse %}
+<div class="hero-wrap">
+<div class="hero-bg">{% include hero-backdrop.html %}</div>
 <header class="hero wrap">
   <h1>Notes on Building Software That Earns Its Keep</h1>
   <p class="lede">What to build first, what to buy instead, when a prototype has told you enough, and where AI actually helps a business like yours.</p>
 </header>
+</div>
 
 <section class="wrap">
   <h2 class="section-title">Start Here</h2>

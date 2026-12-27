@@ -1,10 +1,10 @@
 {% comment %}
   The call-request form. Posts to the contact-form Worker (cloudflare/contact-form).
-  include.source names the page it's on (contact, or a landing page id), so each
+  include.source names the landing page it's on (such as general), so each
   email says where the lead came from.
 {% endcomment %}
 <form class="contact-form" id="contact-form" action="{{ site.contact_endpoint }}" method="post">
-  <input type="hidden" name="source" value="{{ include.source | default: 'contact' }}">
+  <input type="hidden" name="source" value="{{ include.source | default: 'general' }}">
   <div class="field-row">
     <label class="field"><span>Name <em>*</em></span>
       <input type="text" name="name" autocomplete="name" maxlength="120" required></label>
@@ -36,6 +36,15 @@
   <div class="hp" aria-hidden="true">
     <label>Leave this empty <input type="text" name="nickname" tabindex="-1" autocomplete="off"></label>
   </div>
+  {% if site.turnstile_sitekey and site.turnstile_sitekey != "" %}
+  <div class="cf-turnstile" data-sitekey="{{ site.turnstile_sitekey }}" data-size="flexible" data-theme="auto"></div>
+  <script>
+    // Match the footer theme switcher, not just the system setting.
+    (function (t) { if (t) document.querySelector('.cf-turnstile').setAttribute('data-theme', t); })(document.documentElement.getAttribute('data-theme'));
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <noscript><p>The spam check on this form needs JavaScript. You can also email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></noscript>
+  {% endif %}
   <button class="btn" type="submit">{{ include.button | default: "Request My Free Call" }}</button>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>
@@ -50,7 +59,10 @@
   var status = form.querySelector('.form-status');
   var button = form.querySelector('button[type="submit"]');
   var label = button.textContent;
+  var turnstile = form.querySelector('.cf-turnstile');
   var fallback = 'Something went wrong on our end. Please email {{ site.email }} and we\u2019ll pick it up from there.';
+
+  var notHuman = 'Please finish the quick spam check above the button, then send again. If it won\u2019t load, email {{ site.email }}.';
 
   if (/[?&]error=1/.test(location.search)) {
     status.textContent = fallback;
@@ -59,6 +71,11 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (turnstile && !new FormData(form).get('cf-turnstile-response')) {
+      status.textContent = notHuman;
+      status.classList.add('is-error');
+      return;
+    }
     button.disabled = true;
     button.textContent = 'Sending\u2026';
     status.textContent = '';
@@ -77,10 +94,14 @@
           ? 'That email address doesn\u2019t look right. Mind checking it?'
           : err.message === 'missing'
             ? 'Please fill in your name, email, revenue, and what you\u2019re working on.'
-            : fallback;
+            : err.message === 'turnstile'
+              ? notHuman
+              : fallback;
         status.classList.add('is-error');
         button.disabled = false;
         button.textContent = label;
+        // Each token works once, so get a fresh one for the next try.
+        if (turnstile && window.turnstile) window.turnstile.reset(turnstile);
       });
   });
 })();

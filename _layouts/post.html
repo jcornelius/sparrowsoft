@@ -3,13 +3,17 @@ layout: default
 body_class: page-post
 ---
 {% assign posts = site.insights | where_exp: "p", "p.title" | sort: "date" | reverse %}{% assign author_key = page.author | default: "j-cornelius" %}{% assign author = site.data.authors[author_key] %}
-<article class="post wrap wrap-text">
-  <header class="post-header">
+<article class="post">
+  <div class="hero-wrap">
+  <div class="hero-bg">{% include hero-backdrop.html %}</div>
+  <header class="post-header wrap wrap-text">
     <p class="post-meta"><a href="/insights/">Insights</a> &nbsp;·&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.last_modified_at %} &nbsp;·&nbsp; Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time>{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
     {% if page.excerpt_text %}<p class="lede">{{ page.excerpt_text | escape }}</p>{% elsif page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
     {% if page.tags %}<ul class="post-tags">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
   </header>
+  </div>
+  <div class="post-body wrap wrap-text">
   <div class="post-content">
     {{ content }}
   </div>
@@ -26,6 +30,7 @@ body_class: page-post
     </div>
     {%- endif %}
   </footer>
+  </div>
 </article>
 
 <section class="wrap">

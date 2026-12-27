@@ -1,4 +1,4 @@
-# Services landing page: the general version.
+# Home (Services) landing page: the general version.
 #
 # Industry versions (restaurants, retail, agencies, service businesses) live
 # next to this file as <id>.yml and render with _layouts/landing.html. Any

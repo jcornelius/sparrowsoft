@@ -1,4 +1,4 @@
-# Content for the SparrowSoft home, Services, and Contact pages.
+# Content for the SparrowSoft home (Services) and Products pages.
 
 services:
   - id: advisory
@@ -18,7 +18,6 @@ services:
       - "AI automations that take over repetitive jobs"
       - "Setup, training, and support so your team actually uses it"
 
-# How an engagement runs. Shown on Home and Services.
 # Our own products. Proof we build and run what we sell.
 products:
   - name: Donna
@@ -50,16 +49,16 @@ products:
     status: Live
 
 logos:
-  - { name: Delta Air Lines, file: delta.png }
-  - { name: IHG, file: ihg.png }
-  - { name: Coca-Cola, file: coca-cola.png }
-  - { name: UPS, file: ups.svg }
-  - { name: Circle K, file: circle-k.png }
-  - { name: Fiserv, file: fiserv.svg }
-  - { name: The Home Depot, file: home-depot.png }
-  - { name: American Express, file: american-express.svg }
-  - { name: IBM, file: ibm.svg }
-  - { name: Mailchimp, file: mailchimp.svg }
+  - { name: Delta Air Lines, file: delta.png, width: 1280, height: 198 }
+  - { name: IHG, file: ihg.png, width: 1280, height: 508 }
+  - { name: Coca-Cola, file: coca-cola.png, width: 960, height: 302 }
+  - { name: UPS, file: ups.svg, width: 100, height: 100 }
+  - { name: Circle K, file: circle-k.png, width: 5000, height: 3125 }
+  - { name: Fiserv, file: fiserv.svg, width: 239, height: 120 }
+  - { name: The Home Depot, file: home-depot.png, width: 2400, height: 2398 }
+  - { name: American Express, file: american-express.svg, width: 100, height: 100 }
+  - { name: IBM, file: ibm.svg, width: 1075, height: 401 }
+  - { name: Mailchimp, file: mailchimp.svg, width: 100, height: 100 }
 
 testimonials:
   - quote: "J has helped us deliver amazing value to our customers time and time again. His ability to take nebulous concepts and drill down until they become quality products is second to none."
