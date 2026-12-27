@@ -5,7 +5,8 @@ layout: default
   Home (Services) landing page. Content comes from _data/landing/<page.landing>.yml.
   Any section an industry file leaves out falls back to general.yml, so an
   industry page only overrides what changes. Section order follows the sales
-  letter: problem, cost, failed fixes, the approach, proof, risk reversal, ask.
+  letter: problem, cost, failed fixes, the approach, proof, ask. Risk reversal,
+  fit and FAQ sit under the form, in view for anyone who jumps straight to it.
 {% endcomment %}
 {% assign G = site.data.landing.general %}
 {% assign L = site.data.landing[page.landing] | default: G %}
@@ -40,7 +41,7 @@ layout: default
 
 <section class="logos" aria-label="Companies we&rsquo;ve helped">
   <p class="logos-label">Companies We&rsquo;ve Helped</p>
-  <ul>{% for l in d.logos %}<li class="logo-{{ l.file | split: "." | first }}"><img src="/assets/images/logos/{{ l.file }}" alt="{{ l.name }}" loading="lazy"></li>{% endfor %}</ul>
+  <ul>{% for l in d.logos %}<li class="logo-{{ l.file | split: "." | first }}"><img src="/assets/images/logos/{{ l.file }}" alt="{{ l.name }}" width="{{ l.width }}" height="{{ l.height }}" loading="lazy"></li>{% endfor %}</ul>
 </section>
 
 <section class="wrap lp-problem">
@@ -127,6 +128,24 @@ layout: default
   </div>
 </section>
 
+<section class="lp-book" id="book">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="lp-title">{{ book.heading }}</h2>
+      <p class="section-lede">{{ book.lede }}</p>
+      <div class="book-host">
+        <img src="/assets/images/j-cornelius-headshot.jpg" alt="" width="64" height="64" loading="lazy">
+        <p><strong>You&rsquo;ll talk with J Cornelius,</strong> founder of SparrowSoft. Not a salesperson, and no script.</p>
+      </div>
+      <h3 class="book-next-title">{{ book.next_heading }}</h3>
+      <ol class="book-next">{% for n in book.next %}<li>{{ n }}</li>{% endfor %}</ol>
+    </div>
+    <div class="card card-static contact-card">
+      {% include call-form.html source=source %}
+    </div>
+  </div>
+</section>
+
 <section class="wrap lp-promise">
   <h2 class="lp-title">{{ promise.heading }}</h2>
   <div class="promise-grid">
@@ -149,24 +168,6 @@ layout: default
   <h2 class="lp-title">{{ faq.heading }}</h2>
   <div class="faq-list">
     {% for f in faq.items %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
-  </div>
-</section>
-
-<section class="lp-book" id="book">
-  <div class="wrap two-col">
-    <div>
-      <h2 class="lp-title">{{ book.heading }}</h2>
-      <p class="section-lede">{{ book.lede }}</p>
-      <div class="book-host">
-        <img src="/assets/images/j-cornelius-headshot.jpg" alt="" width="64" height="64" loading="lazy">
-        <p><strong>You&rsquo;ll talk with J Cornelius,</strong> founder of SparrowSoft. Not a salesperson, and no script.</p>
-      </div>
-      <h3 class="book-next-title">{{ book.next_heading }}</h3>
-      <ol class="book-next">{% for n in book.next %}<li>{{ n }}</li>{% endfor %}</ol>
-    </div>
-    <div class="card card-static contact-card">
-      {% include call-form.html source=source %}
-    </div>
   </div>
 </section>
 

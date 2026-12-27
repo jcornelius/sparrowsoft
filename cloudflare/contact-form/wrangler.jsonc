@@ -13,6 +13,6 @@
     "FROM": "forms@sparrowsoft.co",
     "ALLOWED_ORIGINS": "https://sparrowsoft.co,https://www.sparrowsoft.co",
     "THANKS_URL": "https://sparrowsoft.co/contact/thanks/",
-    "ERROR_URL": "https://sparrowsoft.co/contact/?error=1#form"
+    "ERROR_URL": "https://sparrowsoft.co/?error=1#book"
   }
 }

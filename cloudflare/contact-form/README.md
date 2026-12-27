@@ -1,6 +1,6 @@
 # Contact form Worker
 
-The form on the home page and `/contact/` posts to `https://forms.sparrowsoft.co/contact`. This
+The form on the home page (`/#book`) posts to `https://forms.sparrowsoft.co/contact`. This
 Worker checks the fields and emails them to `humans@sparrowsoft.co` with
 Cloudflare Email Service. The reply-to is the sender's address, so answering
 the email answers them. This folder is excluded from the Jekyll build.
@@ -14,10 +14,10 @@ domain, and Cloudflare creates its DNS record on the first deploy.
   replies with JSON. The form turns into a thank-you note in place.
 - **Without JavaScript** the browser posts the form, and the Worker answers
   with a 303 redirect to `/contact/thanks/`. If something fails, it redirects
-  to `/contact/?error=1`.
+  to `/?error=1#book`.
 - **Required:** name, email, annual revenue and message. Company, phone and
   website are optional. Every field has a length cap. A hidden `source` field
-  names the page the form was sent from (`contact`, or a landing page id such
+  names the page the form was sent from (a landing page id such
   as `general`), and the email shows it.
 - **Spam:** a hidden `nickname` field. Bots fill it in and get a fake
   success, and nothing is sent. Posts from origins other than sparrowsoft.co
@@ -51,7 +51,7 @@ Settings are in `wrangler.jsonc` under `vars`: `TO`, `FROM`,
    npx wrangler deploy
    ```
 
-3. Send yourself a test from https://sparrowsoft.co/contact/.
+3. Send yourself a test from https://sparrowsoft.co/#book.
 
 ## Turnstile
 
@@ -69,7 +69,7 @@ order, so the form never stops working:
    npx wrangler secret put TURNSTILE_SECRET
    ```
 
-4. Send yourself a test from both forms.
+4. Send yourself a test from the form.
 
 To turn it off, delete the secret first, then clear the sitekey.
 

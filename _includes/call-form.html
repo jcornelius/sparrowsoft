@@ -1,10 +1,10 @@
 {% comment %}
   The call-request form. Posts to the contact-form Worker (cloudflare/contact-form).
-  include.source names the page it's on (contact, or a landing page id), so each
+  include.source names the landing page it's on (such as general), so each
   email says where the lead came from.
 {% endcomment %}
 <form class="contact-form" id="contact-form" action="{{ site.contact_endpoint }}" method="post">
-  <input type="hidden" name="source" value="{{ include.source | default: 'contact' }}">
+  <input type="hidden" name="source" value="{{ include.source | default: 'general' }}">
   <div class="field-row">
     <label class="field"><span>Name <em>*</em></span>
       <input type="text" name="name" autocomplete="name" maxlength="120" required></label>
