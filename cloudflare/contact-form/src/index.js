@@ -68,6 +68,12 @@ export default {
     if (missing.length) return reply(422, { ok: false, error: "missing", fields: missing });
     if (!EMAIL_RE.test(data.email)) return reply(422, { ok: false, error: "email", fields: ["email"] });
 
+    // Last check before sending, so a typo in a field doesn't use up the token.
+    if (env.TURNSTILE_SECRET) {
+      const human = await verifyTurnstile(form.get("cf-turnstile-response"), request, env);
+      if (!human) return reply(403, { ok: false, error: "turnstile" });
+    }
+
     const oneLine = (s) => s.replace(/[\r\n]+/g, " ");
     const subject = oneLine(`New inquiry from ${data.name}${data.company ? ` (${data.company})` : ""}${data.revenue ? `, ${data.revenue}` : ""}`);
 
@@ -110,6 +116,29 @@ export default {
     return reply(200, { ok: true });
   },
 };
+
+// Turnstile tokens last 5 minutes and work once. If Cloudflare can't be reached,
+// treat it as a failed check: the page tells people how to email instead.
+async function verifyTurnstile(token, request, env) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        secret: env.TURNSTILE_SECRET,
+        response: token,
+        remoteip: request.headers.get("CF-Connecting-IP") || undefined,
+      }),
+    });
+    const outcome = await res.json();
+    if (!outcome.success) console.warn("turnstile rejected", outcome["error-codes"]);
+    return outcome.success === true;
+  } catch (err) {
+    console.error("turnstile check failed", err);
+    return false;
+  }
+}
 
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

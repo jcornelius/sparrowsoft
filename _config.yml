@@ -5,6 +5,9 @@ baseurl: ""
 email: humans@sparrowsoft.co
 calendar: https://calendar.app.google/5A42hh33WE5Vcq338
 contact_endpoint: https://forms.sparrowsoft.co/contact
+# Public Cloudflare Turnstile sitekey for the call-request form. Empty turns the
+# widget off. Setup and go-live order: cloudflare/contact-form/README.md.
+turnstile_sitekey: ""
 markdown: kramdown
 plugins:
   - jekyll-seo-tag

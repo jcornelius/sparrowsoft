@@ -86,7 +86,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
 .hero .lede { margin: 1.25rem auto 0; max-width: var(--max-text); color: var(--text-muted); font-size: 1.05rem; }
 .lede-promise { display: block; margin-top: 0.6rem; font-weight: 800; font-size: 1.15em; color: var(--accent); letter-spacing: -0.005em; }
 .hero-actions { margin-top: 2rem; display: flex; gap: 1.5rem; align-items: center; justify-content: center; flex-wrap: wrap; }
-.page-post .hero, .page-insights .hero, .page-contact .hero { padding-top: 3.5rem; }
+.page-post .hero, .page-insights .hero, .page-products .hero, .page-contact .hero { padding-top: 3.5rem; }
 
 /* Logos */
 .why-now { background: var(--sand); padding-top: 4rem; margin-bottom: 4rem; }
@@ -104,12 +104,12 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
 .card-grid-2 { grid-template-columns: 1fr 1fr; }
 .card { display: flex; flex-direction: column; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.5rem; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
 a.card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(74, 32, 112, 0.08); color: inherit; }
-.card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.card h3, .product h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
 .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem; }
 .card .link { margin-top: auto; }
 .card time { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem; }
 .card-title { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
-.card-title h3 { margin: 0; }
+.card-title h3, .card-title h2 { margin: 0; }
 .card-icon { display: block; width: 1.25rem; height: 1.25rem; flex: 0 0 1.25rem; object-fit: contain; }
 .card-icon.icon-on-dark { display: none; }
 .card-icon-letter { border-radius: 4px; background: var(--accent-fill); color: #fff; font-size: 0.75rem; font-weight: 700; line-height: 1.25rem; text-align: center; }
@@ -144,7 +144,7 @@ a.card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(74, 32, 
 .service-art { display: block; width: 100%; max-width: 300px; height: auto; margin-top: 1.75rem; font-family: 'Aleo', Georgia, serif; }
 
 
-/* Landing page (Services and its industry versions) */
+/* Landing page (home and its industry versions) */
 .page-landing .wrap { padding-bottom: 4.5rem; }
 .page-landing .lp-ways { padding-bottom: 0.5rem; }
 .page-landing .lp-ways + .service-block { border-top: 0; padding-top: 1rem; }
@@ -269,6 +269,7 @@ a.card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(74, 32, 
 .faq dd { color: var(--text-muted); }
 
 /* Contact */
+.page-contact #how { padding-top: 3.5rem; }
 .contact-card p { font-size: 0.95rem; }
 .contact { align-items: start; scroll-margin-top: 1rem; }
 .contact-form { display: grid; gap: 1rem; }

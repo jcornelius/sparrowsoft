@@ -1,4 +1,4 @@
-# Content for the SparrowSoft home, Services, and Contact pages.
+# Content for the SparrowSoft home (Services), Products, and Contact pages.
 
 services:
   - id: advisory
@@ -18,7 +18,6 @@ services:
       - "AI automations that take over repetitive jobs"
       - "Setup, training, and support so your team actually uses it"
 
-# How an engagement runs. Shown on Home and Services.
 # Our own products. Proof we build and run what we sell.
 products:
   - name: Donna
