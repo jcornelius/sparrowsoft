@@ -13,7 +13,7 @@ id: general
 
 hero:
   headline: "Stop Working Around Your Software. <span class=\"underline\">Make It Work for You.</span>"
-  lede: "<strong>For owners and operators doing $1M or more who rely on software to run their business every day.</strong> SparrowSoft connects the tools you already pay for, automates the work that eats your team's week, and builds what's missing.<strong class=\"lede-promise\">You see results in days, not&nbsp;quarters.</strong>"
+  lede: "<strong>For owners and operators who rely on software to run their business every day.</strong> SparrowSoft connects the tools you already pay for, automates the work that eats your team's week, and builds what's missing.<strong class=\"lede-promise\">You see results in days, not&nbsp;quarters.</strong>"
   note: "Free 20-minute call. No salesperson, no pitch, no obligation."
 
 pains:
